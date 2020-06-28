@@ -1,28 +1,16 @@
 ## Classes
 
 <dl>
-<dt><a href="#HSFS">HSFS</a></dt>
-<dd><p>HSFS constructor</p>      
-</dd>
+<dt><a href="#HSFSConstructor">HSFSConstructor</a></dt>
+<dd></dd>
 </dl>
 
 ## Functions
 
 <dl>
-<dt><a href="#Sets method for HSFS request">Sets method for HSFS request(method)</a> ⇒ <code><a href="#HSFS">HSFS</a></code></dt>
-<dd></dd>
-<dt><a href="#Sets adapter for HSFS request">Sets adapter for HSFS request(adapter)</a> ⇒ <code><a href="#HSFS">HSFS</a></code></dt>
-<dd></dd>
-<dt><a href="#Sets data to send URL with HSFS request">Sets data to send URL with HSFS request(data)</a> ⇒ <code><a href="#HSFS">HSFS</a></code></dt>
-<dd></dd>
-<dt><a href="#Adds a header">Adds a header(headerName, headerValue)</a> ⇒ <code><a href="#HSFS">HSFS</a></code></dt>
-<dd></dd>
-<dt><a href="#Adds headers in one function">Adds headers in one function(...args)</a> ⇒ <code><a href="#HSFS">HSFS</a></code></dt>
-<dd></dd>
-<dt><a href="#Finalizes HSFS request">Finalizes HSFS request()</a> ⇒ <code><a href="#HSFSResponse">HSFSResponse</a></code></dt>
-<dd></dd>
-<dt><a href="#HSFS function">HSFS function(url)</a> ⇒ <code><a href="#HSFS">HSFS</a></code></dt>
-<dd></dd>
+<dt><a href="#hsfs">hsfs(url)</a> ⇒ <code><a href="#HSFSConstructor">HSFSConstructor</a></code></dt>
+<dd><p>HSFS function</p>
+</dd>
 </dl>
 
 ## Typedefs
@@ -36,118 +24,144 @@
 <dd></dd>
 </dl>
 
-<a name="HSFS"></a>
+<a name="HSFSConstructor"></a>
 
-## HSFS
-HSFS constructor
-
+## HSFSConstructor
 **Kind**: global class
 
-* [HSFS](#HSFS)
-    * [new HSFS(url)](#new_HSFS_new)
-    * [.url](#HSFS+url) : <code>string</code>
-    * [.method](#HSFS+method) : [<code>HSFSMethods</code>](#HSFSMethods)
-    * [.data](#HSFS+data) : <code>any</code>
-    * [.headers](#HSFS+headers) : <code>Object.&lt;HSFSHeaders, any&gt;</code>
-    * [.adapter](#HSFS+adapter) : <code>any</code>
+* [HSFSConstructor](#HSFSConstructor)
+    * [new HSFSConstructor(url)](#new_HSFSConstructor_new)
+    * [.url](#HSFSConstructor+url) : <code>string</code>
+    * [.method](#HSFSConstructor+method) : [<code>HSFSMethods</code>](#HSFSMethods)
+    * [.data](#HSFSConstructor+data) : <code>any</code>
+    * [.headers](#HSFSConstructor+headers) : <code>Object.&lt;HSFSHeaders, any&gt;</code>
+    * [.adapter](#HSFSConstructor+adapter) : <code>any</code>
+    * [.setMethod(method)](#HSFSConstructor+setMethod) ⇒ [<code>HSFSConstructor</code>](#HSFSConstructor)
+    * [.setAdapter(adapter)](#HSFSConstructor+setAdapter) ⇒ [<code>HSFSConstructor</code>](#HSFSConstructor)
+    * [.setData(data)](#HSFSConstructor+setData) ⇒ [<code>HSFSConstructor</code>](#HSFSConstructor)
+    * [.addHeader(headerName, headerValue)](#HSFSConstructor+addHeader) ⇒ [<code>HSFSConstructor</code>](#HSFSConstructor)
+    * [.addHeaders(...args)](#HSFSConstructor+addHeaders) ⇒ [<code>HSFSConstructor</code>](#HSFSConstructor)
+    * [.finalize()](#HSFSConstructor+finalize) ⇒ [<code>Promise.&lt;HSFSResponse&gt;</code>](#HSFSResponse)
 
-<a name="new_HSFS_new"></a>
+<a name="new_HSFSConstructor_new"></a>
 
-### new HSFS(url)
+### new HSFSConstructor(url)
+HSFS constructor
+
 
 | Param | Type |
 | --- | --- |
 | url | <code>string</code> |
 
-<a name="HSFS+url"></a>
+<a name="HSFSConstructor+url"></a>
 
-### hsfS.url : <code>string</code>
+### hsfsConstructor.url : <code>string</code>
 URL for HSFS request
 
-**Kind**: instance property of [<code>HSFS</code>](#HSFS)
-<a name="HSFS+method"></a>
+**Kind**: instance property of [<code>HSFSConstructor</code>](#HSFSConstructor)
+<a name="HSFSConstructor+method"></a>
 
-### hsfS.method : [<code>HSFSMethods</code>](#HSFSMethods)
+### hsfsConstructor.method : [<code>HSFSMethods</code>](#HSFSMethods)
 HSFS method for HSFS request
 
-**Kind**: instance property of [<code>HSFS</code>](#HSFS)
-<a name="HSFS+data"></a>
+**Kind**: instance property of [<code>HSFSConstructor</code>](#HSFSConstructor)
+<a name="HSFSConstructor+data"></a>
 
-### hsfS.data : <code>any</code>
+### hsfsConstructor.data : <code>any</code>
 Data to send with HSFS request
 
-**Kind**: instance property of [<code>HSFS</code>](#HSFS)
-<a name="HSFS+headers"></a>
+**Kind**: instance property of [<code>HSFSConstructor</code>](#HSFSConstructor)
+<a name="HSFSConstructor+headers"></a>
 
-### hsfS.headers : <code>Object.&lt;HSFSHeaders, any&gt;</code>
+### hsfsConstructor.headers : <code>Object.&lt;HSFSHeaders, any&gt;</code>
 HSFS headers to send with HSFS request
 
-**Kind**: instance property of [<code>HSFS</code>](#HSFS)
-<a name="HSFS+adapter"></a>
+**Kind**: instance property of [<code>HSFSConstructor</code>](#HSFSConstructor)
+<a name="HSFSConstructor+adapter"></a>
 
-### hsfS.adapter : <code>any</code>
+### hsfsConstructor.adapter : <code>any</code>
 HSFS adapter
 
-**Kind**: instance property of [<code>HSFS</code>](#HSFS)
-<a name="Sets method for HSFS request"></a>
+**Kind**: instance property of [<code>HSFSConstructor</code>](#HSFSConstructor)
+<a name="HSFSConstructor+setMethod"></a>
 
-## Sets method for HSFS request(method) ⇒ [<code>HSFS</code>](#HSFS)
-**Kind**: global function
+### hsfsConstructor.setMethod(method) ⇒ [<code>HSFSConstructor</code>](#HSFSConstructor)
+Sets method for HSFS request
+
+**Kind**: instance method of [<code>HSFSConstructor</code>](#HSFSConstructor)
 
 | Param | Type |
 | --- | --- |
 | method | [<code>HSFSMethods</code>](#HSFSMethods) |
 
-<a name="Sets adapter for HSFS request"></a>
+<a name="HSFSConstructor+setAdapter"></a>
 
-## Sets adapter for HSFS request(adapter) ⇒ [<code>HSFS</code>](#HSFS)
-**Kind**: global function
+### hsfsConstructor.setAdapter(adapter) ⇒ [<code>HSFSConstructor</code>](#HSFSConstructor)
+Sets adapter for HSFS request
+
+**Kind**: instance method of [<code>HSFSConstructor</code>](#HSFSConstructor)
 
 | Param | Type |
 | --- | --- |
 | adapter | <code>any</code> |
 
-<a name="Sets data to send URL with HSFS request"></a>
+<a name="HSFSConstructor+setData"></a>
 
-## Sets data to send URL with HSFS request(data) ⇒ [<code>HSFS</code>](#HSFS)
-**Kind**: global function
+### hsfsConstructor.setData(data) ⇒ [<code>HSFSConstructor</code>](#HSFSConstructor)
+Sets data to send URL with HSFS request
+
+**Kind**: instance method of [<code>HSFSConstructor</code>](#HSFSConstructor)
 
 | Param | Type |
 | --- | --- |
 | data | <code>any</code> |
 
-<a name="Adds a header"></a>
+<a name="HSFSConstructor+addHeader"></a>
 
-## Adds a header(headerName, headerValue) ⇒ [<code>HSFS</code>](#HSFS)
-**Kind**: global function
+### hsfsConstructor.addHeader(headerName, headerValue) ⇒ [<code>HSFSConstructor</code>](#HSFSConstructor)
+Adds a header
+
+**Kind**: instance method of [<code>HSFSConstructor</code>](#HSFSConstructor)
 
 | Param | Type |
 | --- | --- |
 | headerName | [<code>HSFSHeaders</code>](#HSFSHeaders) |
 | headerValue | <code>any</code> |
 
-<a name="Adds headers in one function"></a>
+<a name="HSFSConstructor+addHeaders"></a>
 
-## Adds headers in one function(...args) ⇒ [<code>HSFS</code>](#HSFS)
-**Kind**: global function
+### hsfsConstructor.addHeaders(...args) ⇒ [<code>HSFSConstructor</code>](#HSFSConstructor)
+Adds headers in one function
+
+**Kind**: instance method of [<code>HSFSConstructor</code>](#HSFSConstructor)
 
 | Param | Type |
 | --- | --- |
 | ...args | <code>Object.&lt;HSFSHeaders, any&gt;</code> \| <code>string</code> |
 
-<a name="Finalizes HSFS request"></a>
+<a name="HSFSConstructor+finalize"></a>
 
-## Finalizes HSFS request() ⇒ [<code>HSFSResponse</code>](#HSFSResponse)
-**Kind**: global function
-<a name="HSFS function"></a>
+### hsfsConstructor.finalize() ⇒ [<code>Promise.&lt;HSFSResponse&gt;</code>](#HSFSResponse)
+Finalizes HSFS request
 
-## HSFS function(url) ⇒ [<code>HSFS</code>](#HSFS)
+**Kind**: instance method of [<code>HSFSConstructor</code>](#HSFSConstructor)
+<a name="hsfs"></a>
+
+## hsfs(url) ⇒ [<code>HSFSConstructor</code>](#HSFSConstructor)
+HSFS function
+
 **Kind**: global function
 
 | Param | Type |
 | --- | --- |
 | url | <code>string</code> |
 
+<a name="hsfs.version"></a>
+
+### hsfs.version : <code>String</code>
+HSFS version
+
+**Kind**: static property of [<code>hsfs</code>](#hsfs)
 <a name="HSFSMethods"></a>
 
 ## HSFSMethods : <code>&quot;GET&quot;</code> \| <code>&quot;POST&quot;</code> \| <code>&quot;PUT&quot;</code> \| <code>&quot;PATCH&quot;</code>
