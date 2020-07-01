@@ -16,9 +16,9 @@
 ## Typedefs
 
 <dl>
-<dt><a href="#HSFSMethods">HSFSMethods</a> : <code>&quot;GET&quot;</code> | <code>&quot;POST&quot;</code> | <code>&quot;PUT&quot;</code> | <code>&quot;PATCH&quot;</code></dt>
+<dt><a href="#HSFSMethods">HSFSMethods</a> : <code>&quot;GET&quot;</code> | <code>&quot;POST&quot;</code> | <code>&quot;PUT&quot;</code> | <code>&quot;PATCH&quot;</code> | <code>&quot;DELETE&quot;</code> | <code>&quot;HEAD&quot;</code></dt>
 <dd></dd>
-<dt><a href="#HSFSHeaders">HSFSHeaders</a> : <code>&quot;Authorization&quot;</code> | <code>&quot;Content-Type&quot;</code></dt>
+<dt><a href="#HSFSHeaders">HSFSHeaders</a> : <code>&quot;Authorization&quot;</code> | <code>&quot;Content-Type&quot;</code> | <code>&quot;Content-Length&quot;</code> | <code>&quot;Accept&quot;</code> | <code>&quot;User-Agent&quot;</code></dt>
 <dd></dd>
 <dt><a href="#HSFSResponse">HSFSResponse</a> : <code>Object</code></dt>
 <dd></dd>
@@ -33,7 +33,7 @@
     * [new HSFSConstructor(url)](#new_HSFSConstructor_new)
     * [.url](#HSFSConstructor+url) : <code>string</code>
     * [.method](#HSFSConstructor+method) : [<code>HSFSMethods</code>](#HSFSMethods)
-    * [.data](#HSFSConstructor+data) : <code>any</code>
+    * [.data](#HSFSConstructor+data) : <code>ArrayBuffer</code> \| <code>Buffer</code> \| <code>String</code>
     * [.headers](#HSFSConstructor+headers) : <code>Object.&lt;HSFSHeaders, any&gt;</code>
     * [.adapter](#HSFSConstructor+adapter) : <code>any</code>
     * [.setMethod(method)](#HSFSConstructor+setMethod) ⇒ [<code>HSFSConstructor</code>](#HSFSConstructor)
@@ -67,7 +67,7 @@ HSFS method for HSFS request
 **Kind**: instance property of [<code>HSFSConstructor</code>](#HSFSConstructor)
 <a name="HSFSConstructor+data"></a>
 
-### hsfsConstructor.data : <code>any</code>
+### hsfsConstructor.data : <code>ArrayBuffer</code> \| <code>Buffer</code> \| <code>String</code>
 Data to send with HSFS request
 
 **Kind**: instance property of [<code>HSFSConstructor</code>](#HSFSConstructor)
@@ -164,11 +164,11 @@ HSFS version
 **Kind**: static property of [<code>hsfs</code>](#hsfs)
 <a name="HSFSMethods"></a>
 
-## HSFSMethods : <code>&quot;GET&quot;</code> \| <code>&quot;POST&quot;</code> \| <code>&quot;PUT&quot;</code> \| <code>&quot;PATCH&quot;</code>
+## HSFSMethods : <code>&quot;GET&quot;</code> \| <code>&quot;POST&quot;</code> \| <code>&quot;PUT&quot;</code> \| <code>&quot;PATCH&quot;</code> \| <code>&quot;DELETE&quot;</code> \| <code>&quot;HEAD&quot;</code>
 **Kind**: global typedef
 <a name="HSFSHeaders"></a>
 
-## HSFSHeaders : <code>&quot;Authorization&quot;</code> \| <code>&quot;Content-Type&quot;</code>
+## HSFSHeaders : <code>&quot;Authorization&quot;</code> \| <code>&quot;Content-Type&quot;</code> \| <code>&quot;Content-Length&quot;</code> \| <code>&quot;Accept&quot;</code> \| <code>&quot;User-Agent&quot;</code>
 **Kind**: global typedef
 <a name="HSFSResponse"></a>
 
