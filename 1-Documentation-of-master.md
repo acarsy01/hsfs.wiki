@@ -1,6 +1,8 @@
 ## Classes
 
 <dl>
+<dt><a href="#FormDataModule">FormDataModule</a></dt>
+<dd></dd>
 <dt><a href="#HSFSConstructor">HSFSConstructor</a></dt>
 <dd></dd>
 </dl>
@@ -24,6 +26,15 @@
 <dd></dd>
 </dl>
 
+<a name="FormDataModule"></a>
+
+## FormDataModule
+**Kind**: global class
+<a name="new_FormDataModule_new"></a>
+
+### new FormDataModule()
+HSFS constructor
+
 <a name="HSFSConstructor"></a>
 
 ## HSFSConstructor
@@ -41,13 +52,14 @@
     * [.setData(data)](#HSFSConstructor+setData) ⇒ [<code>HSFSConstructor</code>](#HSFSConstructor)
     * [.addHeader(headerName, headerValue)](#HSFSConstructor+addHeader) ⇒ [<code>HSFSConstructor</code>](#HSFSConstructor)
     * [.addHeaders(...args)](#HSFSConstructor+addHeaders) ⇒ [<code>HSFSConstructor</code>](#HSFSConstructor)
+    * [.deleteHeader(headerName)](#HSFSConstructor+deleteHeader) ⇒ [<code>HSFSConstructor</code>](#HSFSConstructor)
+    * [.deleteHeaders(...headerName)](#HSFSConstructor+deleteHeaders) ⇒ [<code>HSFSConstructor</code>](#HSFSConstructor)
+    * [.useFormData()](#HSFSConstructor+useFormData) ⇒ [<code>HSFSConstructor</code>](#HSFSConstructor)
     * [.finalize()](#HSFSConstructor+finalize) ⇒ [<code>Promise.&lt;HSFSResponse&gt;</code>](#HSFSResponse)
 
 <a name="new_HSFSConstructor_new"></a>
 
 ### new HSFSConstructor(url)
-HSFS constructor
-
 
 | Param | Type |
 | --- | --- |
@@ -139,6 +151,34 @@ Adds headers in one function
 | --- | --- |
 | ...args | <code>Object.&lt;HSFSHeaders, any&gt;</code> \| <code>string</code> |
 
+<a name="HSFSConstructor+deleteHeader"></a>
+
+### hsfsConstructor.deleteHeader(headerName) ⇒ [<code>HSFSConstructor</code>](#HSFSConstructor)
+Deletes a header
+
+**Kind**: instance method of [<code>HSFSConstructor</code>](#HSFSConstructor)
+
+| Param | Type |
+| --- | --- |
+| headerName | [<code>HSFSHeaders</code>](#HSFSHeaders) |
+
+<a name="HSFSConstructor+deleteHeaders"></a>
+
+### hsfsConstructor.deleteHeaders(...headerName) ⇒ [<code>HSFSConstructor</code>](#HSFSConstructor)
+Deletes headers
+
+**Kind**: instance method of [<code>HSFSConstructor</code>](#HSFSConstructor)
+
+| Param | Type |
+| --- | --- |
+| ...headerName | [<code>HSFSHeaders</code>](#HSFSHeaders) \| <code>Array</code> |
+
+<a name="HSFSConstructor+useFormData"></a>
+
+### hsfsConstructor.useFormData() ⇒ [<code>HSFSConstructor</code>](#HSFSConstructor)
+Use form data in data (requires "form-data" dependency in node, use it after setData)
+
+**Kind**: instance method of [<code>HSFSConstructor</code>](#HSFSConstructor)
 <a name="HSFSConstructor+finalize"></a>
 
 ### hsfsConstructor.finalize() ⇒ [<code>Promise.&lt;HSFSResponse&gt;</code>](#HSFSResponse)
