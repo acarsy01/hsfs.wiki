@@ -1,0 +1,92 @@
+# Hey,
+Welcome to the hsfs guide!
+
+HSFS can run in browser, node and CLI.
+
+## To use in browser,
+you must include necessary scripts.
+
+```html
+<script src="http://unpkg.com/hsfs/dist/XXXXAdapter.js"></script>
+<script src="http://unpkg.com/hsfs/dist/HSFS.js"></script>
+```
+
+`XXXXAdapter` is your adapter, if you want to see adapters' list look at [here](https://github.com/acarsy01/hsfs#adapters).
+
+Then you must to write your code in `script` tag;
+
+```html
+<script>
+  (async() => { // To use await, because hsfs.finalize() is promise.
+    let request = HSFS("http://site.domain/"); // Set URL where request
+    request = request.setAdapter(XXXXAdapter); // Set adapter
+    request = request.setMethod("HTTP_METHOD") // e.g. "POST", default method is "GET" so it isn't necessary.
+    request = request.addHeader("HEADER_NAME", "HEADER_VALUE"); // Add a header
+    request = request.addHeaders("HEADER_NAME", "HEADER_VALUE", "HEADER_NAME", "HEADER_VALUE"); // Add headers
+    request = request.deleteHeader("HEADER_NAME", "HEADER_VALUE"); // Delete a header
+    request = request.setData("DATA_TO_SEND_WITH_REQUEST"); // Data to send with request, data methods (e.g. "POST") is necessary.
+    request = request.userFormData(); // Use FormData when request, data is necessary.
+    request = await request.finalize(); // Make request
+    console.log(request); // Request response
+  })(); 
+</script>
+```
+
+## To use in node,
+you must install dependency.
+
+```
+npm install hsfs
+```
+
+Then you must to write your code in file which has `js` extension;
+
+```js
+const hsfs = require("hsfs");
+const XXXXAdapter = require("hsfs/adapters/XXXXAdapter");
+
+(async() => { // To use await, because hsfs.finalize() is promise.
+  let request = hsfs("http://site.domain/"); // Set URL where request
+  request = request.setAdapter(XXXXAdapter); // Set adapter
+  request = request.setMethod("HTTP_METHOD"); // e.g. "POST", default method is "GET" so it isn't necessary.
+  request = request.addHeader("HEADER_NAME", "HEADER_VALUE"); // Add a header
+  request = request.addHeaders("HEADER_NAME", "HEADER_VALUE", "HEADER_NAME", "HEADER_VALUE"); // Add headers
+  request = request.deleteHeader("HEADER_NAME", "HEADER_VALUE"); // Delete a header
+  request = request.setData("DATA_TO_SEND_WITH_REQUEST"); // Data to send with request, data methods (e.g. "POST") is necessary.
+  request = request.userFormData(); // Use FormData when request, data is necessary.
+  request = await request.finalize(); // Make request
+  console.log(request); // Request response
+})();
+```
+
+`XXXXAdapter` is your adapter, if you want to see adapters' list look at [here](https://github.com/acarsy01/hsfs#adapters).
+
+## To use in CLI,
+you must install dependency globally.
+
+```
+npm i -g hsfs
+```
+
+Then you must to write your command in CLI. (e.g. windows cmd, powershell, terminal)
+
+```
+hsfs [options]
+```
+
+### options
+| Option  | Class prototype | Class function      |
+| ------- | --------------- | ------------------- |
+| url     | url             | constructor(url)    |
+| adapter | adapter         | setAdapter(adapter) |
+| method  | method          | setMethod(method)   |
+| data    | data            | setData(data)       |
+
+### Example usage
+```
+hsfs --url=http:/example.com --adapter=XXXXAdapter --method=POST --data=DATA_WHICH_SEND
+```
+
+> Result is request response.
+
+> `XXXXAdapter` is your adapter, if you want to see adapters' list look at [here](https://github.com/acarsy01/hsfs#adapters). Adapter must be node adapter.
