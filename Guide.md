@@ -10,8 +10,7 @@ you must include necessary scripts.
 <script src="http://unpkg.com/hsfs/dist/XXXXAdapter.js"></script>
 <script src="http://unpkg.com/hsfs/dist/HSFS.js"></script>
 ```
-
-`XXXXAdapter` is your adapter, if you want to see adapters' list look at [here](https://github.com/acarsy01/hsfs#adapters).
+> `XXXXAdapter` must be adapter in A group.
 
 Then you must to write your code in `script` tag;
 
@@ -25,7 +24,7 @@ Then you must to write your code in `script` tag;
     request = request.addHeaders("HEADER_NAME", "HEADER_VALUE", "HEADER_NAME", "HEADER_VALUE"); // Add headers
     request = request.deleteHeader("HEADER_NAME", "HEADER_VALUE"); // Delete a header
     request = request.setData("DATA_TO_SEND_WITH_REQUEST"); // Data to send with request, data methods (e.g. "POST") is necessary.
-    request = request.userFormData(); // Use FormData when request, data is necessary.
+    request = request.useFormData(); // Use FormData when request, data is necessary.
     request = await request.finalize(); // Make request
     console.log(request); // Request response
   })(); 
@@ -53,13 +52,13 @@ const XXXXAdapter = require("hsfs/adapters/XXXXAdapter");
   request = request.addHeaders("HEADER_NAME", "HEADER_VALUE", "HEADER_NAME", "HEADER_VALUE"); // Add headers
   request = request.deleteHeader("HEADER_NAME", "HEADER_VALUE"); // Delete a header
   request = request.setData("DATA_TO_SEND_WITH_REQUEST"); // Data to send with request, data methods (e.g. "POST") is necessary.
-  request = request.userFormData(); // Use FormData when request, data is necessary.
+  request = request.useFormData(); // Use FormData when request, data is necessary.
   request = await request.finalize(); // Make request
   console.log(request); // Request response
 })();
 ```
 
-`XXXXAdapter` is your adapter, if you want to see adapters' list look at [here](https://github.com/acarsy01/hsfs#adapters).
+> `XXXXAdapter` must be adapter in B group..
 
 ## To use in CLI,
 you must install dependency globally.
@@ -87,6 +86,12 @@ hsfs [options]
 hsfs --url=http:/example.com --adapter=XXXXAdapter --method=POST --data=DATA_WHICH_SEND
 ```
 
-> Result is request response.
+> `XXXXAdapter` must be adapter in B group. Result is request's response.
 
-> `XXXXAdapter` is your adapter, if you want to see adapters' list look at [here](https://github.com/acarsy01/hsfs#adapters). Adapter must be node adapter.
+## Adapters
+|       Adapter         | Group |                                      Description                                                     |
+| --------------------- | :---: | ---------------------------------------------------------------------------------------------------- |
+| FetchAdapter          |   A   | Using [MDN's fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/).                |
+| XMLHttpRequestAdapter |   A   | Using [MDN's XMLHttpRequest API](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest).   |
+| HTTPAdapter           |   B   | Using [Node's http API](https://nodejs.org/docs/latest-v14.x/api/http.html).                         |
+| HTTP2Adapter          |   B   | Using [Node's http2 API](https://nodejs.org/docs/latest-v14.x/api/http2.html).                       |
