@@ -42,7 +42,7 @@ Then you must to write your code in file which has `js` extension;
 
 ```js
 const hsfs = require("hsfs");
-const XXXXAdapter = require("hsfs/adapters/XXXXAdapter");
+const XXXXAdapter = require("hsfs/requestAdapters/XXXXAdapter");
 
 (async() => { // To use await, because hsfs.finalize() is promise.
   let request = hsfs("http://site.domain/"); // Set URL where request
