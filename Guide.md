@@ -24,7 +24,7 @@ Then you must to write your code in `script` tag;
     request = request.addHeaders("HEADER_NAME", "HEADER_VALUE", "HEADER_NAME", "HEADER_VALUE"); // Add headers
     request = request.deleteHeader("HEADER_NAME", "HEADER_VALUE"); // Delete a header
     request = request.setData("DATA_TO_SEND_WITH_REQUEST"); // Data to send with request, data methods (e.g. "POST") is necessary.
-    request = request.useFormData(); // Use FormData when request, data is necessary.
+    request = request.useFormData(FormData); // Use FormData when request, data is necessary.
     request = await request.finalize(); // Make request
     console.log(request); // Request response
   })(); 
@@ -43,6 +43,7 @@ Then you must to write your code in file which has `js` extension;
 ```js
 const hsfs = require("hsfs");
 const XXXXAdapter = require("hsfs/requestAdapters/XXXXAdapter");
+const formData = require("form-data");
 
 (async() => { // To use await, because hsfs.finalize() is promise.
   let request = hsfs("http://site.domain/"); // Set URL where request
@@ -52,7 +53,7 @@ const XXXXAdapter = require("hsfs/requestAdapters/XXXXAdapter");
   request = request.addHeaders("HEADER_NAME", "HEADER_VALUE", "HEADER_NAME", "HEADER_VALUE"); // Add headers
   request = request.deleteHeader("HEADER_NAME", "HEADER_VALUE"); // Delete a header
   request = request.setData("DATA_TO_SEND_WITH_REQUEST"); // Data to send with request, data methods (e.g. "POST") is necessary.
-  request = request.useFormData(); // Use FormData when request, data is necessary.
+  request = request.useFormData(formData); // Use FormData when request, data is necessary.
   request = await request.finalize(); // Make request
   console.log(request); // Request response
 })();
