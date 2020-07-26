@@ -17,7 +17,7 @@ Then you must to write your code in `script` tag;
 ```html
 <script>
   (async() => { // To use await, because hsfs.finalize() is promise.
-    let request = HSFS("http://site.domain/"); // Set URL where request
+    let request = HSFS.request("http://site.domain/"); // Set URL where request
     request = request.setAdapter(XXXXAdapter); // Set adapter
     request = request.setMethod("HTTP_METHOD") // e.g. "POST", default method is "GET" so it isn't necessary.
     request = request.addHeader("HEADER_NAME", "HEADER_VALUE"); // Add a header
@@ -27,6 +27,7 @@ Then you must to write your code in `script` tag;
     request = request.useFormData(FormData); // Use FormData when request, data is necessary.
     request = await request.finalize(); // Make request
     console.log(request); // Request response
+    console.log(HSFS.version); // hsfs version
   })(); 
 </script>
 ```
@@ -46,7 +47,7 @@ const XXXXAdapter = require("hsfs/requestAdapters/XXXXAdapter");
 const formData = require("form-data");
 
 (async() => { // To use await, because hsfs.finalize() is promise.
-  let request = hsfs("http://site.domain/"); // Set URL where request
+  let request = hsfs.request("http://site.domain/"); // Set URL where request
   request = request.setAdapter(XXXXAdapter); // Set adapter
   request = request.setMethod("HTTP_METHOD"); // e.g. "POST", default method is "GET" so it isn't necessary.
   request = request.addHeader("HEADER_NAME", "HEADER_VALUE"); // Add a header
@@ -56,6 +57,7 @@ const formData = require("form-data");
   request = request.useFormData(formData); // Use FormData when request, data is necessary.
   request = await request.finalize(); // Make request
   console.log(request); // Request response
+  console.log(hsfs.version); // hsfs version
 })();
 ```
 
